@@ -1,0 +1,62 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#17212b" />
+  <title>Product admin — Marketlane</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+  <link rel="stylesheet" href="admin.css" />
+</head>
+<body class="admin-page">
+  <header class="admin-topbar">
+    <a class="brand" href="/" aria-label="Marketlane home">market<span>lane</span><small>®</small></a>
+    <span>PRODUCT MANAGEMENT</span>
+    <a href="/">Back to storefront</a>
+  </header>
+  <main class="admin-shell">
+    <section class="admin-intro">
+      <div><span class="admin-kicker">MARKETLANE · STAFF</span><h1>Product admin</h1><p>Create products, update listings, and manage what customers can see.</p></div>
+    </section>
+
+    <section class="admin-card admin-login" id="admin-login-panel">
+      <h2>Staff sign in</h2>
+      <p>Enter the admin key configured on the server. It stays in memory in this tab only.</p>
+      <form id="admin-login-form">
+        <label for="admin-key">Admin key</label>
+        <input id="admin-key" name="adminKey" type="password" autocomplete="current-password" required />
+        <button class="admin-primary" type="submit">Open product admin</button>
+      </form>
+      <p class="admin-message" id="login-message" role="status" aria-live="polite"></p>
+    </section>
+
+    <section class="admin-workspace" id="admin-workspace" hidden>
+      <div class="admin-toolbar"><div><h2>Product catalog</h2><p id="catalog-summary">Loading products…</p></div><button class="admin-secondary" id="admin-lock" type="button">Sign out</button></div>
+      <div class="admin-columns">
+        <section class="admin-card product-form-card">
+          <div class="form-heading"><div><span class="admin-kicker">LISTING DETAILS</span><h2 id="product-form-title">Add a product</h2></div></div>
+          <form id="product-form">
+            <input id="product-id" type="hidden" />
+            <label>Product name<input id="product-name" name="name" maxlength="120" required /></label>
+            <div class="admin-field-row"><label>SKU<input id="product-sku" name="sku" maxlength="40" required /></label><label>Category<select id="product-category" name="category" required><option value="">Choose one</option><option>Electronics</option><option>Home</option><option>Kitchen</option><option>Fashion</option><option>Sports</option><option>Beauty</option></select></label></div>
+            <div class="admin-field-row"><label>Brand<input id="product-brand" name="brand" maxlength="80" required /></label><label>Price (USD)<input id="product-price" name="price" type="number" min="0" max="999999.99" step="0.01" required /></label></div>
+            <div class="admin-field-row"><label>Stock quantity<input id="product-stock" name="stock" type="number" min="0" max="1000000" step="1" required /></label><label>Product badge<input id="product-tag" name="tag" maxlength="32" placeholder="NEW ARRIVAL" required /></label></div>
+            <label>Unsplash photo ID (optional)<input id="product-image" name="imageKey" placeholder="Leave blank to use the default product image" /><small>Or enter the photo ID from images.unsplash.com/photo-…</small></label>
+            <div class="admin-form-actions"><button class="admin-primary" id="save-product" type="submit">Add product</button><button class="admin-secondary" id="cancel-edit" type="button" hidden>Cancel edit</button></div>
+          </form>
+          <p class="admin-message" id="form-message" role="status" aria-live="polite"></p>
+        </section>
+        <section class="admin-card admin-list-card">
+          <div class="form-heading"><div><span class="admin-kicker">DATABASE LISTINGS</span><h2>All products</h2></div><button class="admin-secondary" id="refresh-products" type="button">Refresh</button></div>
+          <div class="admin-table-wrap"><table class="admin-table"><thead><tr><th>Product</th><th>Category</th><th>Price</th><th>Stock</th><th>Status</th><th>Actions</th></tr></thead><tbody id="product-table-body"></tbody></table></div>
+          <p class="admin-message" id="list-message" role="status" aria-live="polite"></p>
+        </section>
+      </div>
+    </section>
+  </main>
+  <script src="admin.js"></script>
+</body>
+</html>
